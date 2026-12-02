@@ -6,7 +6,6 @@ public class Usuario {
     private String nombre;
     private String telefono;
     private String correo;
-    private List<Viaje> historialViajes;
 
     public Usuario(String id, String nombre, String telefono, String correo) {
         this.id = id;
