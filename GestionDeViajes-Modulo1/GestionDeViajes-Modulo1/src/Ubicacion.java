@@ -12,5 +12,7 @@ public class Ubicacion {
     public void setId(String Id){this.Id = Id;}
     public void setNombre(String nombre) {this.nombre = nombre;}
 
-    public tostring
+    public void setstring (){
+
+    }
 }
