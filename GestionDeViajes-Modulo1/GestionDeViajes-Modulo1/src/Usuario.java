@@ -13,7 +13,6 @@ public class Usuario {
         this.nombre = nombre;
         this.telefono = telefono;
         this.correo = correo;
-        this.historialViajes = new ArrayList<>();
     }
 
     public String getId() {
@@ -44,18 +43,6 @@ public class Usuario {
         this.correo = correo;
     }
 
-    public List<Viaje> getHistorialViajes() {
-        return historialViajes;
-    }
-
-    public void agregarViaje(Viaje viaje) {
-        this.historialViajes.add(viaje);
-    }
-
-    public int getCantidadViajes() {
-        return this.historialViajes.size();
-    }
-
     @Override
     public String toString() {
         return "----------------------------------------\n" +
@@ -63,7 +50,6 @@ public class Usuario {
                 "Nombre:   " + nombre + "\n" +
                 "Teléfono: " + telefono + "\n" +
                 "Correo:   " + correo + "\n" +
-                "Viajes realizados: " + getCantidadViajes() + "\n" +
                 "----------------------------------------";
     }
 }
