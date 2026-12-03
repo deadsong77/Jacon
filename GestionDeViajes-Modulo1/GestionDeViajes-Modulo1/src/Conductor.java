@@ -42,4 +42,5 @@ public class Conductor {
     public void setEstado(String estado) {
         Estado = estado;
     }
+
 }
