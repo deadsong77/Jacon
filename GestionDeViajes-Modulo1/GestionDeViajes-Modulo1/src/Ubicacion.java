@@ -9,7 +9,7 @@ public class Ubicacion {
     public String getId(){return id;}
     public String getNombre(){return nombre;}
 
-    public void setId(String Id){this.id = Id;}
+    public void setId(String Id){this.id = id.trim().toUpperCase();}
     public void setNombre(String nombre) {this.nombre = nombre;}
 
     @Override
