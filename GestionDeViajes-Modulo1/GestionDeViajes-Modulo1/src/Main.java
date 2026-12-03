@@ -6,11 +6,6 @@ public class Main {
         GestorUsuarios gestor = new GestorUsuarios();
         Scanner scanner = new Scanner(System.in);
 
-        // Datos de prueba
-        gestor.registrarUsuario("U001", "Ana Gómez", "555-1234", "ana.gomez@email.com");
-        gestor.registrarViajeAUsuario("U001", new Viaje("V101", "Centro", "Aeropuerto", LocalDate.now().minusDays(5), 250.00));
-        gestor.registrarViajeAUsuario("U001", new Viaje("V102", "Aeropuerto", "Zona Hotelera", LocalDate.now().minusDays(1), 320.50));
-
         int opcion = -1;
 
         while (opcion != 0) {
@@ -79,15 +74,6 @@ public class Main {
                     String id = scanner.nextLine();
                     if (gestor.buscarUsuarioPorId(id) != null) {
                         System.out.print("ID del viaje: ");
-                        String idViaje = scanner.nextLine();
-                        System.out.print("Origen: ");
-                        String origen = scanner.nextLine();
-                        System.out.print("Destino: ");
-                        String destino = scanner.nextLine();
-                        System.out.print("Costo: ");
-                        double costo = Double.parseDouble(scanner.nextLine());
-                        gestor.registrarViajeAUsuario(id, new Viaje(idViaje, origen, destino, LocalDate.now(), costo));
-                        System.out.println("Viaje agregado al historial.");
                     } else {
                         System.out.println("Usuario no encontrado.");
                     }
