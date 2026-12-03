@@ -9,7 +9,7 @@ public class Arista {
     public String getDestino(){return destino;}
     public int getDistancia(){return distancia;}
 
-    public void setDestino(String destino){this.destino = destino.toUpperCase();}
+    public void setDestino(String destino){this.destino = destino.trim().toUpperCase();}
     public void setDistancia(int distancia){this.distancia = distancia;}
 
     @Override
