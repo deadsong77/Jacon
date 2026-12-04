@@ -32,13 +32,30 @@ public class GestorConductor {
             }
         }
     }
-}
-    /*public void BuscarConductor(String ID){
-        for (Conductor conductor: Conductores){
+
+    public void ConectarConductor(String ID){
+        for (Conductor conductor : Conductores){
             if (conductor.getID().equals(ID)){
-                System.out.println("Conductor Encontrado");
+                conductor.setEstado("CONECTADO");
+
+                System.out.println("Conductor conectado Correctamente");
+                ColaEspera.add(conductor);
+                return;
             }
         }
-        System.out.println("Conductor NO ENCONTRADO");
-    }*/
+        System.out.println("Conductro no Encontrado");
+    }
+
+    public void DesconectarConductor(String ID){
+        for (Conductor conductor : Conductores){
+            if(conductor.getID().equals(ID)){
+                conductor.setEstado("DESCONECTADO");
+
+                System.out.println("Conductor Desconectado");
+                return;
+            }
+        }
+        System.out.println("Conductor no Encontrado");
+    }
+}
 
