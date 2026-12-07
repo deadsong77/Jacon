@@ -4,6 +4,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         GestorUsuarios gestor = new GestorUsuarios();
+        GestorViajes gestorViajes = new GestorViajes();
         Scanner scanner = new Scanner(System.in);
 
         int opcion = -1;
@@ -59,6 +60,12 @@ public class Main {
                 }
                 case 2->{
 
+                }
+                case 6-> {
+                    System.out.println("---HISTORIAL DE VIAJES DEL USUARIO---");
+                    System.out.println("Ingresa el ID del Usuario: ");
+                    String idUsuario = scanner.nextLine();
+                    gestorViajes.consultarHistorialUsuario(idUsuario, gestor);
                 }
             }
         }
