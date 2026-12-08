@@ -54,6 +54,7 @@ public class GestorViajes {
         viaje.setEstado(nEstado);
         return true;
     }
+
     public void consultarHistorialUsuario(String idUsuario, GestorUsuarios gestorViajes) {
         Usuario usuario = gestorViajes.buscarUsuarioPorId(idUsuario);
         if (usuario == null) {
@@ -78,3 +79,4 @@ public class GestorViajes {
             System.out.println("Ruta: " + v.getRuta() + " | Distancia: " + v.getDistancia() + "km | Estado: " + v.getEstado());
         }
     }
+}
