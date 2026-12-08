@@ -1,4 +1,3 @@
-import java.awt.*;
 import java.util.*;
 import java.util.List;
 
@@ -15,6 +14,7 @@ public class GestorConductor {
 
     public Conductor RegistrarConductor(String Nombre, String Telefono, String Vehiculo, String Placas) {
         Conductor conductor = new Conductor("C" + (cId++), Nombre, Telefono, Vehiculo, Placas, "DESCONECTADO");
+        Conductores.add(conductor);
         return conductor;
     }
 
@@ -24,38 +24,59 @@ public class GestorConductor {
         }
     }
 
-    public void BuscarConductor(String ID) {
+    public Conductor BuscarConductor(String ID) {
+        if (ID == null) return null;
         ID = ID.trim().toUpperCase();
         for (Conductor conductor : Conductores){
             if (conductor.getID().equals(ID)){
-                return;
+                return conductor;
             }
         }
+        return null;
     }
 
-    public void ConectarConductor(String ID){
-        for (Conductor conductor : Conductores){
-            if (conductor.getID().equals(ID)){
-                conductor.setEstado("CONECTADO");
-
-                System.out.println("Conductor conectado Correctamente");
-                ColaEspera.add(conductor);
-                return;
-            }
+    public void ConectarConductor(String ID) {
+        Conductor conductor = BuscarConductor(ID);
+        if (conductor == null) {
+            System.out.println("Conductor no encontrado.");
+            return;
         }
-        System.out.println("Conductro no Encontrado");
+        if (!conductor.getEstado().equals("DESCONECTADO")) {
+            System.out.println("El conductor ya está conectado o en viaje.");
+            return;
+        }
+        conductor.setEstado("CONECTADO");
+        ColaEspera.offer(conductor);
+        System.out.println("Conductor conectado correctamente.");
     }
 
-    public void DesconectarConductor(String ID){
-        for (Conductor conductor : Conductores){
-            if(conductor.getID().equals(ID)){
-                conductor.setEstado("DESCONECTADO");
-
-                System.out.println("Conductor Desconectado");
-                return;
-            }
+    public void DesconectarConductor(String ID) {
+        Conductor conductor = BuscarConductor(ID);
+        if (conductor == null) {
+            System.out.println("Conductor no encontrado.");
+            return;
         }
-        System.out.println("Conductor no Encontrado");
+        if (conductor.getEstado().equals("OCUPADO")) {
+            System.out.println("No se puede desconectar mientras tiene un viaje activo.");
+            return;
+        }
+        conductor.setEstado("DESCONECTADO");
+        ColaEspera.remove(conductor);
+        System.out.println("Conductor desconectado.");
+    }
+    public Conductor AsignarConductor() {
+        Conductor disponible = ColaEspera.poll();
+        if (disponible != null) {
+            disponible.setEstado("OCUPADO");
+        }
+        return disponible;
+    }
+
+    public void LiberarConductor(Conductor conductor) {
+        if (conductor != null && conductor.getEstado().equals("OCUPADO")) {
+            conductor.setEstado("CONECTADO");
+            ColaEspera.offer(conductor);
+        }
     }
 }
 

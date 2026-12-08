@@ -6,14 +6,13 @@ public class Conductor {
     private String Placas;
     private String Estado;
 
-    public Conductor(String ID, String Nombre, String Telefono, String Vehiculo, String Placas, String Estado){
-        this.ID = ID;
+    public Conductor(String ID, String Nombre, String Telefono, String Vehiculo, String Placas, String Estado) {
+        this.ID = ID.trim().toUpperCase();
         this.Nombre = Nombre;
         this.Telefono = Telefono;
         this.Vehiculo = Vehiculo;
-        this.Placas = Placas;
-        this.Estado = Estado;
-
+        this.Placas = Placas.trim().toUpperCase();
+        this.Estado = Estado.trim().toUpperCase();
     }
 
     public String getID() {return ID; }
@@ -39,8 +38,16 @@ public class Conductor {
     }
 
     public String getEstado() {return Estado;}
-    public void setEstado(String estado) {
-        Estado = estado;
-    }
+    public void setEstado(String estado) {Estado = estado;}
 
+    @Override
+    public String toString() {
+        return "----------------------------------------\n" +
+                "ID:       " + ID + "\n" +
+                "Nombre:   " + Nombre + "\n" +
+                "Teléfono: " + Telefono + "\n" +
+                "Vehículo: " + Vehiculo + " (" + Placas + ")\n" +
+                "Estado:   " + Estado + "\n" +
+                "----------------------------------------";
+    }
 }

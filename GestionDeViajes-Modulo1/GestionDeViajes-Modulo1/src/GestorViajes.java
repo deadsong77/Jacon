@@ -40,6 +40,7 @@ public class GestorViajes {
         }
         Viaje viaje = new Viaje("V" + (id++), usuario, conductor, origen, destino, ruta, distancia, "ASIGNADO");
         viajes.add(viaje);
+        usuario.agregarViaje(viaje);
         return true;
     }
 
@@ -54,8 +55,9 @@ public class GestorViajes {
         viaje.setEstado(nEstado);
         return true;
     }
+
     public void consultarHistorialUsuario(String idUsuario, GestorUsuarios gestorViajes) {
-        Usuario usuario = GestorUsuarios.buscarUsuarioPorId(idUsuario);
+        Usuario usuario = gestorViajes.buscarUsuarioPorId(idUsuario);
         if (usuario == null) {
             System.out.println("Usuario no encontrado");
             return;

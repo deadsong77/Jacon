@@ -10,6 +10,7 @@ public class GestorUsuarios {
     }
 
     public boolean registrarUsuario(String id, String nombre, String telefono, String correo) {
+        id = id.trim().toUpperCase();
         if (usuarios.containsKey(id)) {
             System.out.println("Error: Ya existe un usuario registrado con el ID '" + id + "'.");
             return false;
@@ -21,7 +22,8 @@ public class GestorUsuarios {
     }
 
     public Usuario buscarUsuarioPorId(String id) {
-        return usuarios.get(id);
+        if (id == null) return null;
+        return usuarios.get(id.trim().toUpperCase());
     }
 
 
@@ -90,6 +92,15 @@ public class GestorUsuarios {
         Usuario usuario = buscarUsuarioPorId(idUsuario);
         if (usuario != null) {
             usuario.agregarViaje(viaje);
+        }
+    }
+    public void mostrarUsuarios() {
+        if (usuarios.isEmpty()) {
+            System.out.println("No hay usuarios registrados.");
+            return;
+        }
+        for (Usuario u : usuarios.values()) {
+            System.out.println(u);
         }
     }
 }
