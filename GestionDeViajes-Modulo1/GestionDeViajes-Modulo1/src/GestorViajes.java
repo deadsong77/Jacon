@@ -40,6 +40,7 @@ public class GestorViajes {
         }
         Viaje viaje = new Viaje("V" + (id++), usuario, conductor, origen, destino, ruta, distancia, "ASIGNADO");
         viajes.add(viaje);
+        usuario.agregarViaje(viaje);
         return true;
     }
 

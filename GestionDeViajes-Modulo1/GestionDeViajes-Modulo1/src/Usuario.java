@@ -10,7 +10,7 @@ public class Usuario {
     private List<Viaje> historialViajes;
 
     public Usuario(String id, String nombre, String telefono, String correo) {
-        this.id = id ;
+        this.id = id.trim().toUpperCase();
         this.nombre = nombre;
         this.telefono = telefono;
         this.correo = correo;
