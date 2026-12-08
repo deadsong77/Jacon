@@ -55,7 +55,7 @@ public class GestorViajes {
         return true;
     }
     public void consultarHistorialUsuario(String idUsuario, GestorUsuarios gestorViajes) {
-        Usuario usuario = GestorUsuarios.buscarUsuarioPorId(idUsuario);
+        Usuario usuario = gestorViajes.buscarUsuarioPorId(idUsuario);
         if (usuario == null) {
             System.out.println("Usuario no encontrado");
             return;
@@ -78,4 +78,3 @@ public class GestorViajes {
             System.out.println("Ruta: " + v.getRuta() + " | Distancia: " + v.getDistancia() + "km | Estado: " + v.getEstado());
         }
     }
-}
